@@ -3,6 +3,7 @@ import { useFetchCart } from "./useFetchCart";
 
 export const useQuantity = () => {
     const [cartData, setCart] = useState({});
+    const apiUrl = import.meta.env.VITE_API_URL
     const level = useFetchCart();
 
     // Fetch cart data initially and whenever `level` changes
@@ -15,7 +16,7 @@ export const useQuantity = () => {
     // Method to refresh the cart data manually
     const refreshCart = async () => {
         try {
-            const response = await fetch("http://localhost:7004/api/v1/cart/677d11f3fbb51c2146710501");
+            const response = await fetch(`${apiUrl}/api/v1/cart/677d11f3fbb51c2146710501`);
             const data = await response.json();
             setCart(data); // Update cart state with new data
         } catch (error) {

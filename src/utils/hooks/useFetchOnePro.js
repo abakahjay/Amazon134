@@ -3,13 +3,14 @@ export const useFetchOnePro = (productId) =>{
     const [userData,setUserData] = useState({});
     const [loading,setLoading] = useState(false);
     const [error,setError] = useState();
+    const apiUrl = import.meta.env.VITE_API_URL
 
     useEffect(() =>{
         // console.log('Fetching data');
         const controller = new AbortController();
         const asyncFetch =async() =>{
             try{
-                const response =await fetch(`http://localhost:7004/api/v1/products/${productId}`, {
+                const response =await fetch(`${apiUrl}/api/v1/products/${productId}`, {
                     signal: controller.signal,
                     method: "GET",
                     headers: { "Content-Type": "application/json" },

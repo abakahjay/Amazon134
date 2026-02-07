@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useFetchCart } from "./useFetchCart";
+
 export const useAmountCalc = () =>{
     const [cartData,setCart] = useState({})
     const level=useFetchCart()

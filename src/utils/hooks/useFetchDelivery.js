@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+
 export const useFetchDelivery = () =>{
+    const apiUrl = import.meta.env.VITE_API_URL
     const [userDatas,setUserData] = useState({});
     const [loadings,setLoading] = useState(false);
     const [errors,setError] = useState();
@@ -9,7 +11,7 @@ export const useFetchDelivery = () =>{
         const controller = new AbortController();
         const asyncFetch =async() =>{
             try{
-                const response =await fetch(`http://localhost:7004/api/v1/delivery`, {
+                const response =await fetch(`${apiUrl}/api/v1/delivery`, {
                     signal: controller.signal,
                     method: "GET",
                     headers: { "Content-Type": "application/json" },
